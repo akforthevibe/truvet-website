@@ -1,0 +1,38 @@
+name: Daily rebuild trigger
+
+# Hostinger only rebuilds truvet.in when a commit is pushed to main.
+# This job pushes an empty commit each morning so that posts published
+# in Sanity go live without anyone pushing by hand.
+# It is separate from the "Deploy" workflow, which it does not change.
+
+on:
+  schedule:
+    # 06:17 IST every day
+    - cron: '47 0 * * *'
+  # Manual "Run workflow" button in the GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Push empty commit to trigger Hostinger rebuild
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Daily rebuild to publish new posts from Sanity"
+          git push origin HEAD:main
