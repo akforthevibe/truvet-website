@@ -40,15 +40,18 @@ jobs:
           NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
           NEXT_PUBLIC_SANITY_DATASET: production
 
-      - name: Deploy to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./out/
-          server-dir: /public_html/
-          exclude: |
-            .git/**
-            .github/**
-            node_modules/**
+      # FTP upload turned off on 2026-12-21: Hostinger's FTP kept timing out
+      # (daily "Run failed" emails), and even successful uploads did not show
+      # up on truvet.in. To turn it back on, remove the "#" from the lines below.
+      # - name: Deploy to Hostinger
+      #   uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      #   with:
+      #     server: ${{ secrets.FTP_SERVER }}
+      #     username: ${{ secrets.FTP_USERNAME }}
+      #     password: ${{ secrets.FTP_PASSWORD }}
+      #     local-dir: ./out/
+      #     server-dir: /public_html/
+      #     exclude: |
+      #       .git/**
+      #       .github/**
+      #       node_modules/**
